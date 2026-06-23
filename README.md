@@ -39,8 +39,8 @@ The challenge is to create a weather application that can do the following funct
 ![Weather](image.png)
 
 ### Links
--Solution URL: [Add solution URL here](https://your-solution-url.com)
--Live Site URL: [Add Live Site URL Here](https://your-live-site-url.com)
+-Solution URL: [GitHub](https://github.com/Harena-debug/Weather-App)
+-Live Site URL: [Live demo](https://harena-debug.github.io/Weather-App/)
 
 ## My process
 
