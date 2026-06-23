@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta name="description" content="The layout of Weather app">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Sora:wght@100..800&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Sora:wght@100..800&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Reset/reset.css">
+  <link rel="stylesheet" href="CSS/style.css">
+  <script type="module" src="script/data.js" defer></script>
+  <script type="module" src="script/weatherController.js" defer></script>
+  <script type="module" src="script/menu.js" defer></script>
+  <script type="module" src="script/main.js" defer></script>
+  <script type="module" src="script/event.js" defer></script>
+  <script type="module" src="script/geolocation.js" defer></script>
+  <script type="module" src="script/search.js" defer></script>
+  <title>Frontend Mentor | Weather app</title>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <section class="header-left">
+        <img src="assets/images/logo.svg" alt="Logo of Weather app" class="logo">
+      </section>
+      <section class="header__right">
+        <button type="button" class="unit">Units</button>
+        <section class="header__data" aria-label="header__data">
+          <button class="data__title">Switch to Imperial</button>
+          <section class="temperature">
+            <h3 class="temperature__title">Temperature</h3>
+            <label class="metric">
+              <input type="radio" name="temperature" id="celsius" class="celsius" value="Celsius">Celsius (°C)
+            </label>
+            <label class="imperial">
+              <input type="radio" name="temperature" id="fahrenheit" value="Fahrenheit">Fahrenheit (°F)
+            </label>
+          </section>
+          <section class="wind__speed">
+            <h3 class="wind__speed__title">Wind Speed</h3>
+            <label class="metric">
+              <input type="radio" name="wind" id="km" class="km" value="km/h">km/h
+            </label>
+            <label class="imperial">
+              <input type="radio" name="wind" id="mph" value="mph">mph
+            </label>
+          </section>
+          <section class="precipitation">
+            <h3 class="precipitation__title">Precipitation</h3>
+            <label class="metric">
+              <input type="radio" name="precipitation" id="mm" value="Millimeters (mm)">Millimeters (mm)
+            </label>
+            <label class="imperial">
+              <input type="radio" name="precipitation" id="in" value="Inches (in)">Inches (in)
+            </label>
+          </section>
+        </section>
+      </section>
+    </header>
+    <main class="main">
+      <h1 class="visually-hidden">Weather app</h1>
+      <h2 class="main__title">How's the sky looking today?</h2>
+      <form class="search" role="search">
+        <div class="search__suggestion">
+          <input type="search" id="search" name="search" placeholder="Search for a city, e.g., New York">
+          <section class="suggestions">
+            <ul class="suggestions__list"></ul>
+          </section>
+          <div class="loader">
+            <img src="assets/images/icon-loading.svg" alt="Loader" class="icon__loader" loading="lazy">
+            <p class="loader__p">Search in progress</p>
+          </div>
+        </div>
+        <button type="button" class="button">Search</button>
+      </form>
+      <section class="errorState">
+        <img src="assets/images/icon-error.svg" alt="Error" class="icon__error">
+        <h2 class="error__title">Something went wrong</h2>
+        <p class="error__p">We couldn't connect to the server(API error). Please try again in a few moments.</p>
+        <button type="button" class="reset">Retry</button>
+      </section>
+      <section class="meteo" aria-label="Section meteo">
+        <section class="main__meteo">
+          <div class="country__date">
+            <h3 class="country"></h3>
+            <p class="date"></p>
+          </div>
+          <div class="degre">
+            <p class="degre__value"></p>
+          </div>
+          <div class="meteo__Loader">
+            <img src="assets/images/icon-loading.svg" alt="Loader" loading="lazy" class="icon__meteo__loader">
+            <p class="meteo__Loader__p">Loading...</p>
+          </div>
+        </section>
+        <section class="data__meteo">
+          <section class="feels">
+            <h3 class="feels__label">Feels like</h3>
+            <p class="feels__data">_</p>
+          </section>
+          <section class="humidity">
+            <h3 class="humidity__label">Humidity</h3>
+            <p class="humidity__data">_</p>
+          </section>
+          <section class="wind">
+            <h3 class="wind__label">Wind</h3>
+            <p class="wind__data">_</p>
+          </section>
+          <section class="precipitations">
+            <h3 class="precipitation__label">Precipitation</h3>
+            <p class="precipitation__data">_</p>
+          </section>
+        </section>
+        <section class="daily">
+          <h3 class="daily__forecast">Daily forecast</h3>
+          <section class="days">
+            <section class="day1">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+            <section class="day2">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+            <section class="day3">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+            <section class="day4">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+            <section class="day5">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+            <section class="day6">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+            <section class="day7">
+              <section class="day"></section>
+              <img src="" alt="" class="icon__day__meteo">
+              <section class="day__tmp">
+                <p class="max"></p>
+                <p class="min"></p>
+              </section>
+            </section>
+          </section>
+        </section>
+        <section class="hourly">
+          <div class="hourly__flex">
+            <h3 class="hourly__title">Hourly forecast</h3>
+            <section class="seven__days" id="seven__days">
+              <button type="button" class="seven__days__btn">Monday</button>
+              <div class="label__days">
+                <label>
+                  <input type="radio" name="days" id="mon" value="Monday">Monday
+                </label>
+                <label>
+                  <input type="radio" name="days" id="tue" value="Tuesday">Tuesday
+                </label>
+                <label>
+                  <input type="radio" name="days" id="wed" value="Wednesday">Wednesday
+                </label>
+                <label>
+                  <input type="radio" name="days" id="thu" value="Thursday">Thursday
+                </label>
+                <label>
+                  <input type="radio" name="days" id="fri" value="Friday">Friday
+                </label>
+                <label>
+                  <input type="radio" name="days" id="sat" value="Saturday">Saturday
+                </label>
+                <label>
+                  <input type="radio" name="days" id="sun" value="Sunday">Sunday 
+                </label>
+              </div>
+            </section>
+          </div>
+          <section class="hours">
+            <section class="hour hour1">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour2">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour3">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour4">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour5">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour6">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour7">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+            <section class="hour hour8">
+              <section class="time">
+                <img src="" alt="" class="icon__hourly__meteo">
+                <p class="heure"></p>
+              </section>
+              <section class="hour__temperature"></section>
+            </section>
+          </section>
+        </section>
+      </section>
+    </main> 
+  </div>
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/Harena-debug">Harena</a>.
+  </footer>
+</body>
+</html>
